@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin panel</title>
+<style>
+  :root{--bg:#0b1020;--card:#151b30;--text:#e8ecf8;--muted:#9aa4c4;--accent:#25d366;--err:#ff6b6b;--line:#2a3355}
+  *{box-sizing:border-box}
+  body{margin:0;padding:16px 12px 40px;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .wrap{max-width:640px;margin:0 auto}
+  h1{font-size:20px;margin:6px 0 14px}
+  h2{font-size:15px;margin:0 0 10px}
+  .card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:14px}
+  input{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#0e1427;color:var(--text);font-size:15px;outline:none;margin-bottom:8px}
+  input:focus{border-color:var(--accent)}
+  button{padding:10px 14px;border:0;border-radius:10px;background:var(--accent);color:#04210f;font-weight:700;cursor:pointer;font-size:14px}
+  button.red{background:var(--err);color:#2a0606}
+  button.gray{background:var(--line);color:var(--text)}
+  .row{display:flex;gap:8px}
+  .row input{margin:0}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .stats div{background:#0e1427;border-radius:10px;padding:10px 4px;text-align:center}
+  .stats b{display:block;color:var(--accent);font-size:18px}
+  .stats span{font-size:11px;color:var(--muted)}
+  .item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .item:last-child{border-bottom:0}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#555;margin-right:7px}
+  .dot.on{background:var(--accent)}
+  .tag{font-size:11px;color:var(--err);margin-left:6px}
+  .muted{color:var(--muted);font-size:12px}
+  .err{color:var(--err);font-size:13px;margin-top:6px}
+  .list{max-height:340px;overflow:auto}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>⚙️ Admin panel</h1>
+
+  <div id="login" class="card">
+    <h2>Login</h2>
+    <input id="pw" type="password" placeholder="Admin password" autocomplete="current-password">
+    <button id="loginBtn">Login</button>
+    <div id="loginErr" class="err"></div>
+  </div>
+
+  <div id="panel" class="hide">
+    <div class="card"><div class="stats" id="stats"></div></div>
+
+    <div class="card">
+      <h2>Sessions <span class="muted" id="sessCount"></span></h2>
+      <input id="search" placeholder="Search number…">
+      <div class="list" id="sessions"></div>
+      <div class="muted" style="margin-top:8px">🟢 online = connected on this server instance</div>
+    </div>
+
+    <div class="card">
+      <h2>Ban list <span class="muted" id="banCount"></span></h2>
+      <div class="row" style="margin-bottom:8px">
+        <input id="banNum" placeholder="Number (94771234567)" inputmode="numeric">
+        <input id="banReason" placeholder="Reason (optional)">
+      </div>
+      <button id="banBtn">Ban number</button>
+      <div class="list" id="bans" style="margin-top:10px"></div>
+    </div>
+
+    <button class="gray" id="logout">Logout</button>
+  </div>
+</div>
+
+<script>
+const $ = (i) => document.getElementById(i);
+let token = sessionStorage.getItem('adm') || '';
+let sessions = [];
+
+async function api(path, opt = {}) {
+  opt.headers = Object.assign({'x-admin-token': token, 'Content-Type': 'application/json'}, opt.headers || {});
+  const r = await fetch(path, opt);
+  if (r.status === 401 && path !== '/admin/api/login') { logout(); throw new Error('Session expired'); }
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || 'Request failed');
+  return d;
+}
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmtUp(s){ const h=Math.floor(s/3600), m=Math.floor(s%3600/60); return h ? h+'h '+m+'m' : m+'m'; }
+
+$('loginBtn').onclick = async () => {
+  $('loginErr').textContent = '';
+  try {
+    const d = await api('/admin/api/login', {method: 'POST', body: JSON.stringify({password: $('pw').value})});
+    token = d.token; sessionStorage.setItem('adm', token); $('pw').value = ''; start();
+  } catch (e) { $('loginErr').textContent = e.message; }
+};
+$('pw').addEventListener('keydown', e => { if (e.key === 'Enter') $('loginBtn').click(); });
+function logout(){ token = ''; sessionStorage.removeItem('adm'); $('panel').classList.add('hide'); $('login').classList.remove('hide'); }
+$('logout').onclick = logout;
+
+async function loadOverview(){
+  const d = await api('/admin/api/overview');
+  const cells = [['Online', d.onlineBots], ['Linked', d.totalSessions], ['Banned', d.bannedUsers],
+                 ['Messages', d.messages], ['Commands', d.commandsRun], ['Uptime', fmtUp(d.uptimeSec)],
+                 ['RAM MB', d.memoryMB], ['Cmds avail.', d.commandsAvailable], ['APP_ID', d.appId]];
+  $('stats').innerHTML = cells.map(c => '<div><b>' + esc(c[1]) + '</b><span>' + c[0] + '</span></div>').join('');
+}
+async function loadSessions(){
+  const d = await api('/admin/api/sessions');
+  sessions = d.sessions; $('sessCount').textContent = '(' + d.total + ')'; renderSessions();
+}
+function renderSessions(){
+  const q = $('search').value.replace(/\D/g, '');
+  const list = sessions.filter(s => !q || s.number.includes(q));
+  $('sessions').innerHTML = list.map(s =>
+    '<div class="item"><div><span class="dot ' + (s.online ? 'on' : '') + '"></span>' + esc(s.number) +
+    (s.banned ? '<span class="tag">BANNED</span>' : '') + '<div class="muted">APP_ID ' + esc(s.appId) + '</div></div>' +
+    '<button class="red" data-rm="' + esc(s.number) + '">Remove</button></div>').join('') || '<div class="muted">No sessions</div>';
+  document.querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => {
+    const n = b.dataset.rm;
+    if (!confirm('Remove session ' + n + '? The bot will be unlinked from that WhatsApp.')) return;
+    try { await api('/admin/api/sessions/' + n, {method: 'DELETE'}); await refresh(); } catch (e) { alert(e.message); }
+  });
+}
+$('search').oninput = renderSessions;
+
+async function loadBans(){
+  const d = await api('/admin/api/bans');
+  $('banCount').textContent = '(' + d.bans.length + ')';
+  $('bans').innerHTML = d.bans.map(b =>
+    '<div class="item"><div>' + esc(b.number) + '<div class="muted">' + esc(b.reason || '') + '</div></div>' +
+    '<button class="gray" data-ub="' + esc(b.number) + '">Unban</button></div>').join('') || '<div class="muted">Nobody is banned</div>';
+  document.querySelectorAll('[data-ub]').forEach(b => b.onclick = async () => {
+    try { await api('/admin/api/bans/' + b.dataset.ub, {method: 'DELETE'}); await refresh(); } catch (e) { alert(e.message); }
+  });
+}
+$('banBtn').onclick = async () => {
+  try {
+    await api('/admin/api/bans', {method: 'POST', body: JSON.stringify({number: $('banNum').value, reason: $('banReason').value})});
+    $('banNum').value = ''; $('banReason').value = ''; await refresh();
+  } catch (e) { alert(e.message); }
+};
+
+async function refresh(){ await Promise.all([loadOverview(), loadSessions(), loadBans()]); }
+async function start(){
+  if (!token) return;
+  try { await refresh(); $('login').classList.add('hide'); $('panel').classList.remove('hide'); } catch (e) {}
+}
+start();
+
+</script>
+</body>
+</html>

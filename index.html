@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04060c">
+<title>ZANTA LEAKED BY ANONYMOUS</title>
+<link rel="icon" href="/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#04060c; --panel:#0a1020; --line:#14223d; --text:#eaf2ff; --muted:#7f8fb0;
+    --blue:#0a8cff; --cyan:#00c6ff; --ok:#17c964;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    overflow-x:hidden;-webkit-text-size-adjust:100%}
+  body{min-height:100vh;min-height:100dvh}
+
+  .bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(60% 40% at 50% 0%,rgba(10,140,255,.14),transparent 70%),
+      radial-gradient(50% 35% at 50% 100%,rgba(0,198,255,.08),transparent 70%),
+      linear-gradient(rgba(20,34,61,.35) 1px,transparent 1px) 0 0/38px 38px,
+      linear-gradient(90deg,rgba(20,34,61,.35) 1px,transparent 1px) 0 0/38px 38px;
+    animation:gridmove 14s linear infinite}
+  @keyframes gridmove{to{background-position:0 0,0 0,0 38px,38px 0}}
+  canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+  .wordmark{font-weight:900;letter-spacing:-.04em;line-height:1;white-space:nowrap}
+  .wordmark b{background:linear-gradient(90deg,#0a8cff,#00c6ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
+  .wordmark span{color:#fff}
+
+  #splash{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;
+    transition:opacity .7s ease,visibility .7s}
+  #splash.hide{opacity:0;visibility:hidden}
+  #splash .wordmark{font-size:clamp(38px,12.5vw,64px);opacity:0;transform:scale(.92);animation:pop .9s .15s cubic-bezier(.2,.9,.3,1.2) forwards}
+  #splash .bar{position:relative;width:min(300px,70vw);height:2px;margin:26px 0 22px;background:rgba(10,140,255,.18);overflow:hidden;border-radius:2px}
+  #splash .bar::after{content:"";position:absolute;top:0;left:0;height:100%;width:40%;
+    background:linear-gradient(90deg,transparent,var(--cyan),transparent);box-shadow:0 0 14px var(--cyan);animation:sweep 1.3s ease-in-out infinite}
+  #splash .tag{display:flex;align-items:center;gap:12px;font-weight:600;font-size:clamp(11px,3.4vw,15px);letter-spacing:.34em;color:#1b84d6;
+    opacity:0;animation:fade .8s .7s forwards}
+  #splash .tag svg{width:16px;height:16px;fill:#f0a92c;flex:none}
+  @keyframes pop{to{opacity:1;transform:scale(1)}}
+  @keyframes fade{to{opacity:1}}
+  @keyframes sweep{0%{left:-40%}100%{left:100%}}
+
+  #app{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom));
+    opacity:0;transform:translateY(10px);transition:opacity .8s ease,transform .8s ease}
+  #app.show{opacity:1;transform:none}
+
+  header.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px 8px 12px;border:1px solid var(--line);border-radius:999px;
+    background:rgba(10,16,32,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);position:sticky;top:10px;z-index:20}
+  .brand{display:flex;align-items:center;gap:10px;font-size:15px}
+  .brand img{width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 2px rgba(10,140,255,.5)}
+  .burger{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff;display:grid;place-items:center;cursor:pointer}
+  .burger svg{width:20px;height:20px}
+  .menu{position:absolute;right:0;top:calc(100% + 8px);min-width:200px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px;
+    display:none;box-shadow:0 20px 50px #000a}
+  .menu.open{display:block;animation:drop .22s ease}
+  .menu a{display:block;padding:12px 14px;border-radius:12px;color:var(--text);text-decoration:none;font-weight:500;font-size:14px}
+  .menu a:active,.menu a:hover{background:rgba(10,140,255,.12)}
+  @keyframes drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+  .hero{text-align:center;padding-top:30px}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(10,16,32,.7);
+    font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--cyan)}
+  .chip svg{width:13px;height:13px;fill:#f0a92c}
+  .logo-wrap{position:relative;width:min(190px,48vw);aspect-ratio:1;margin:26px auto 8px}
+  .logo-wrap img{position:relative;z-index:2;width:100%;height:100%;border-radius:50%;animation:float 4.5s ease-in-out infinite;box-shadow:0 0 0 3px rgba(10,140,255,.35)}
+  .logo-wrap::before,.logo-wrap::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1.5px solid rgba(0,198,255,.35);animation:ring 3.2s ease-out infinite}
+  .logo-wrap::after{animation-delay:1.6s}
+  .logo-wrap .glow{position:absolute;inset:-26px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,140,255,.45),transparent);filter:blur(14px);animation:pulse 3.2s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes ring{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+  @keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
+
+  h1.wordmark{font-size:clamp(38px,12vw,54px);margin:18px 0 6px}
+  .sub{color:var(--muted);font-size:clamp(15px,4.4vw,18px);margin:0 0 16px}
+  .typer{display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border:1px solid var(--line);border-radius:999px;background:rgba(10,16,32,.6);
+    color:var(--cyan);font-weight:500;font-size:clamp(14px,4vw,17px);min-height:46px;max-width:100%}
+  .typer svg{width:18px;height:18px;stroke:var(--cyan);fill:none;stroke-width:1.8;flex:none}
+  .typer i{display:inline-block;width:2px;height:1.1em;background:var(--cyan);animation:blink .8s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  .feats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin:22px 0 26px;color:var(--muted);font-size:14px;font-weight:500}
+  .feats div{display:flex;align-items:center;gap:8px}
+  .feats svg{width:17px;height:17px;stroke:var(--blue);fill:none;stroke-width:2}
+
+  .btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:56px;margin-bottom:12px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(10,16,32,.7);color:#fff;font:700 17px 'Poppins',sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+  .btn:active{transform:scale(.97)}
+  .btn svg{width:22px;height:22px;flex:none}
+  .btn.primary{border:0;color:#021426;background:linear-gradient(90deg,#0a8cff,#00c6ff);box-shadow:0 8px 28px rgba(10,140,255,.4)}
+  .btn.primary::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.4s ease-in-out infinite}
+  @keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+  .btn.ghost:hover{border-color:rgba(10,140,255,.6)}
+  .btn.ghost .heart{fill:var(--cyan);animation:beat 1.4s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.14)}}
+
+  .stat-big{margin-top:22px;text-align:center;padding:22px 16px;border:1px solid var(--line);border-radius:26px;background:rgba(10,16,32,.7)}
+  .stat-big .lbl{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.28em}
+  .stat-big .lbl svg{width:16px;height:16px;stroke:var(--blue);fill:none;stroke-width:2}
+  .stat-big .num{font-size:46px;font-weight:800;color:var(--cyan);line-height:1.2;margin-top:4px;text-shadow:0 0 24px rgba(0,198,255,.35)}
+  .stat-big .note{color:#4a5a7a;font-size:13px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(23,201,100,.6);animation:ping 1.8s infinite;display:inline-block}
+  @keyframes ping{70%{box-shadow:0 0 0 9px rgba(23,201,100,0)}100%{box-shadow:0 0 0 0 rgba(23,201,100,0)}}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .tile{padding:20px 10px;text-align:center;border:1px solid var(--line);border-radius:22px;background:rgba(10,16,32,.7)}
+  .tile .v{font-size:24px;font-weight:800;color:var(--cyan)}
+  .tile .k{font-size:12px;color:#5a6a8a;margin-top:2px;font-weight:500}
+
+  footer{margin-top:30px;text-align:center;color:#3f4e6d;font-size:12px}
+
+  #music{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;border:1px solid var(--line);
+    background:rgba(18,26,46,.92);color:var(--cyan);display:grid;place-items:center;cursor:pointer;z-index:30;box-shadow:0 8px 24px #0008;backdrop-filter:blur(8px)}
+  #music svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  #music.on{color:#021426;background:linear-gradient(135deg,#0a8cff,#00c6ff);animation:spin-glow 2s ease-in-out infinite}
+  #music .x{display:none}
+  #music:not(.on) .x{display:block}
+  @keyframes spin-glow{50%{box-shadow:0 0 0 10px rgba(10,140,255,.0),0 0 26px rgba(0,198,255,.7)}}
+
+  .overlay{position:fixed;inset:0;z-index:60;background:rgba(2,4,10,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+  .overlay.open{opacity:1;visibility:visible}
+  .modal{position:relative;width:100%;max-width:380px;padding:34px 20px 22px;border:1px solid var(--line);border-radius:30px;text-align:center;
+    background:linear-gradient(180deg,#0b1428,#060a16);transform:translateY(18px) scale(.96);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 30px 80px #000c}
+  .overlay.open .modal{transform:none}
+  .modal .close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.07);color:#cfe0ff;display:grid;place-items:center;cursor:pointer}
+  .modal .close svg{width:20px;height:20px}
+  .modal .wa{width:64px;height:64px;margin:6px auto 10px;stroke:var(--cyan);fill:none;stroke-width:1.7;animation:float 4s ease-in-out infinite}
+  .modal h2{margin:0 0 6px;font-size:26px;font-weight:700}
+  .modal p{margin:0 0 20px;color:var(--muted);font-size:15px;line-height:1.5}
+  .server{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;height:58px;margin-bottom:12px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(255,255,255,.035);color:#fff;font:700 17px 'Poppins',sans-serif;cursor:pointer;transition:transform .15s,border-color .25s,background .25s}
+  .server:hover{border-color:rgba(10,140,255,.6);background:rgba(10,140,255,.08)}
+  .server:active{transform:scale(.97)}
+  .server svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8}
+  .server .dot.off{background:#e5484d;animation:none}
+  .server.loading::after{content:"";width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.25);border-top-color:var(--cyan);animation:rot .7s linear infinite}
+  @keyframes rot{to{transform:rotate(360deg)}}
+
+  #toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#0e1730;border:1px solid var(--line);color:#dce8ff;padding:12px 18px;border-radius:999px;
+    font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:all .3s;z-index:80;max-width:90vw;text-align:center}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  @media (max-width:340px){.feats{gap:8px 14px;font-size:13px}.stat-big .num{font-size:38px}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<canvas id="fx"></canvas>
+
+<div id="splash">
+  <div class="wordmark"><b>ZANTA</b> <span>MINI</span></div>
+  <div class="bar"></div>
+  <div class="tag">
+    <svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+    NEXT GEN SOLUTION
+    <svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+  </div>
+</div>
+
+<div id="app">
+  <header class="nav">
+    <div class="brand"><img src="/assets/logo.png" alt="" width="38" height="38"><div class="wordmark" style="font-size:16px"><b>ZANTA</b><span>MINI</span></div></div>
+    <div style="position:relative">
+      <button class="burger" id="burger" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="menu" id="menu">
+        <a href="#" data-act="connect">Connect Bot</a>
+        <a href="#" data-act="settings">Bot Settings</a>
+        <a href="/stats">Live Stats</a>
+        <a href="#" data-act="react">Free React</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="chip">
+      <svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+      NEXT GENERATION WHATSAPP BOT
+    </div>
+
+    <div class="logo-wrap"><div class="glow"></div><img src="/assets/logo.png" alt="Zanta Mini logo" width="190" height="190"></div>
+
+    <h1 class="wordmark"><b>ZANTA</b> <span>MINI</span></h1>
+    <p class="sub">Your Smart WhatsApp Assistant</p>
+
+    <div class="typer">
+      <svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg>
+      <span id="typed"></span><i></i>
+    </div>
+
+    <div class="feats">
+      <div><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>Fast &amp; Reliable</div>
+      <div><svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/></svg>Secure &amp; Private</div>
+      <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Always Online</div>
+    </div>
+
+    <button class="btn primary" id="btnConnect">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-.8.8a4 4 0 0 1-1.9-1.9l.8-.8-1-2z"/></svg>
+      Connect Bot
+    </button>
+    <button class="btn ghost" id="btnSettings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+      Bot Settings
+    </button>
+    <button class="btn ghost" id="btnReact">
+      <svg class="heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z"/></svg>
+      Free React
+    </button>
+  </section>
+
+  <section class="stat-big">
+    <div class="lbl"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .6 3.2 2.3 3.5 5.2"/></svg>LIVE USERS ONLINE</div>
+    <div class="num" id="sOnline">0</div>
+    <div class="note"><span class="dot"></span>Updated in real-time</div>
+  </section>
+
+  <section class="grid">
+    <div class="tile"><div class="v" id="sUsers">0</div><div class="k">Active Users</div></div>
+    <div class="tile"><div class="v" id="sMsgs">0</div><div class="k">Messages Handled</div></div>
+    <div class="tile"><div class="v" id="sCmds">0</div><div class="k">Commands</div></div>
+    <div class="tile"><div class="v" id="sUp">0h</div><div class="k">Uptime</div></div>
+  </section>
+
+  <footer>&copy; <span id="yr"></span> <span id="fname">ZANTA LEAKED BY ANONYMOUS</span> &middot; All rights reserved</footer>
+</div>
+
+<button id="music" aria-label="Music">
+  <svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="x" d="M3 3l18 18"/></svg>
+</button>
+
+<div class="overlay" id="ov">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="close" id="mClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <svg class="wa" viewBox="0 0 24 24"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-.8.8a4 4 0 0 1-1.9-1.9l.8-.8-1-2z"/></svg>
+    <h2>Connect to Bot</h2>
+    <p>Choose a server to connect<br>your WhatsApp bot</p>
+    <div id="servers"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2400); };
+
+let CFG = { name: 'ZANTA LEAKED BY ANONYMOUS', servers: [{ name: 'Server 1', url: '/pair' }, { name: 'Server 2', url: '/pair' }], settingsUrl: '', reactUrl: '' };
+fetch('/api/site-config').then(r => r.json()).then(c => { CFG = Object.assign(CFG, c); $('#fname').textContent = CFG.name; }).catch(() => {});
+$('#yr').textContent = new Date().getFullYear();
+
+function startApp() {
+  $('#splash').classList.add('hide');
+  $('#app').classList.add('show');
+}
+window.addEventListener('load', () => setTimeout(startApp, 2600));
+setTimeout(startApp, 5000);
+
+const phrases = ['Advanced AI & Automation', 'Music, Video & Downloads', 'Stickers, Tools & Games', 'Group Security & Control', 'Free Multi-Device Pairing'];
+(function type() {
+  let p = 0, c = 0, del = false;
+  const el = $('#typed');
+  (function tick() {
+    const w = phrases[p];
+    el.textContent = w.slice(0, c);
+    if (!del && c === w.length) { del = true; return setTimeout(tick, 1500); }
+    if (del && c === 0) { del = false; p = (p + 1) % phrases.length; return setTimeout(tick, 350); }
+    c += del ? -1 : 1;
+    setTimeout(tick, del ? 28 : 55);
+  })();
+})();
+
+function fmt(n) { n = Number(n) || 0; if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M'; if (n >= 1e4) return (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'K'; return n.toLocaleString(); }
+function up(s) { s = Number(s) || 0; const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60); return d ? d + 'd ' + h + 'h' : h ? h + 'h ' + m + 'm' : m + 'm'; }
+const shown = {};
+function countTo(id, to, format) {
+  const el = document.getElementById(id), from = shown[id] || 0; shown[id] = to;
+  const t0 = performance.now(), dur = 900;
+  (function f(t) {
+    const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = (format || fmt)(Math.round(from + (to - from) * e));
+    if (k < 1) requestAnimationFrame(f);
+  })(t0);
+}
+async function loadStats() {
+  try {
+    const s = await (await fetch('/api/stats')).json();
+    countTo('sOnline', s.onlineBots);
+    countTo('sUsers', s.totalSessions);
+    countTo('sMsgs', s.messages);
+    countTo('sCmds', s.commandsAvailable);
+    $('#sUp').textContent = up(s.uptimeSec);
+  } catch (e) {}
+}
+loadStats(); setInterval(loadStats, 15000);
+
+const menu = $('#menu');
+$('#burger').onclick = (e) => { e.stopPropagation(); menu.classList.toggle('open'); };
+document.addEventListener('click', () => menu.classList.remove('open'));
+menu.addEventListener('click', (e) => {
+  const a = e.target.closest('a'); if (!a || !a.dataset.act) return;
+  e.preventDefault(); menu.classList.remove('open'); act(a.dataset.act);
+});
+
+function openLink(url, what) {
+  if (!url) return toast(what + ' link is not set yet');
+  window.location.href = url;
+}
+function act(a) {
+  if (a === 'connect') openModal();
+  else if (a === 'settings') openLink(CFG.settingsUrl, 'Settings');
+  else if (a === 'react') openLink(CFG.reactUrl, 'Free React');
+}
+$('#btnConnect').onclick = () => act('connect');
+$('#btnSettings').onclick = () => act('settings');
+$('#btnReact').onclick = () => act('react');
+
+const ov = $('#ov');
+function openModal() {
+  const box = $('#servers'); box.innerHTML = '';
+  CFG.servers.forEach((s) => {
+    const b = document.createElement('button');
+    b.className = 'server';
+    b.innerHTML = '<span class="dot"></span><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><span></span>';
+    b.lastChild.textContent = s.name;
+    b.onclick = () => { b.classList.add('loading'); setTimeout(() => { window.location.href = s.url; }, 250); };
+    box.appendChild(b);
+    const dot = b.querySelector('.dot');
+    try {
+      const u = new URL(s.url, location.href);
+      const same = u.origin === location.origin;
+      fetch(u.origin + '/health', { mode: same ? 'same-origin' : 'no-cors', cache: 'no-store' })
+        .catch(() => dot.classList.add('off'));
+    } catch (e) {}
+  });
+  ov.classList.add('open');
+}
+function closeModal() { ov.classList.remove('open'); }
+$('#mClose').onclick = closeModal;
+ov.addEventListener('click', (e) => { if (e.target === ov) closeModal(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+(function () {
+  const c = $('#fx'), x = c.getContext('2d'); let w, h, P = [];
+  const rs = () => { w = c.width = innerWidth * devicePixelRatio; h = c.height = innerHeight * devicePixelRatio; };
+  rs(); addEventListener('resize', rs);
+  const n = innerWidth < 600 ? 28 : 55;
+  for (let i = 0; i < n; i++) P.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.6 + .4, s: Math.random() * .0004 + .00012, a: Math.random() * .5 + .15 });
+  (function d() {
+    x.clearRect(0, 0, w, h);
+    for (const p of P) {
+      p.y -= p.s; if (p.y < -.02) { p.y = 1.02; p.x = Math.random(); }
+      x.beginPath(); x.arc(p.x * w, p.y * h, p.r * devicePixelRatio, 0, 7);
+      x.fillStyle = 'rgba(0,198,255,' + p.a + ')'; x.fill();
+    }
+    requestAnimationFrame(d);
+  })();
+})();
+
+(function () {
+  const btn = $('#music'); let ctx, master, timer, on = false;
+  const chords = [[220, 277.2, 329.6], [196, 246.9, 293.7], [174.6, 220, 261.6], [196, 246.9, 329.6]];
+  function note(f, t, d) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + d * .35); g.gain.linearRampToValueAtTime(0, t + d);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + d + .05);
+  }
+  function play() {
+    let i = 0;
+    const step = () => { const t = ctx.currentTime + .05; chords[i % 4].forEach((f, k) => note(f, t + k * .12, 3.6)); note(chords[i % 4][0] / 2, t, 3.8); i++; };
+    step(); timer = setInterval(step, 3500);
+  }
+  btn.onclick = async () => {
+    try {
+      if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); master = ctx.createGain(); master.gain.value = .5; master.connect(ctx.destination); }
+      if (!on) { await ctx.resume(); play(); on = true; btn.classList.add('on'); }
+      else { clearInterval(timer); master.gain.setTargetAtTime(0, ctx.currentTime, .2); setTimeout(() => { master.gain.value = .5; ctx.suspend(); }, 600); on = false; btn.classList.remove('on'); }
+    } catch (e) { toast('Audio not supported'); }
+  };
+})();
+
+</script>
+</body>
+</html>
